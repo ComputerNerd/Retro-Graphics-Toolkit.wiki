@@ -1,0 +1,1 @@
+Retro Graphics toolkit stores true color data in addition to the converted tiles. This makes it easier to change the palette. Simply re-dither. Also note that alpha data is also stored. Transparent data will be assigned color 0. 
