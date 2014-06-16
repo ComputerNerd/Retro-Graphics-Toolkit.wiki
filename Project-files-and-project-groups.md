@@ -13,3 +13,5 @@ The Have (item) check-boxes do exactly what they say. If you check them that mea
 The share with (item) check-boxes allow part of one project's data to be in another project. When editing the shared data it affects all projects that share it as the data is stored in ram only once. A copy is not made. However if you unchecked share with and it is previously checked the (formally) shared data will be copied into the currently selected project.
 ## Applications
 You are designing a game. The first project (project 0) contains the title screen the next project in the group contains the first level and so on. The second level takes place at night it uses the same art as the first level but a different palette so you press Share tiles and select project 1.
+## Backwards compatibility
+Retro Graphics Toolkit is designed to accept older versions of projects. If I change the format that will be okay as the projects store which version was used to save it.
