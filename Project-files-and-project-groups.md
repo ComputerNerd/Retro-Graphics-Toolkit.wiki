@@ -1,7 +1,7 @@
 ## Project files
-Retro graphics toolkit operates in projects and project groups. Project files are very simple conceptually. They store all data including tiles (both converted and truecolor) palettes plane mapping and so on. I will use the file extension .rgp for project files but you can use whatever you want. Retro Graphics toolkit does not check file extension for project files.
+Retro graphics toolkit operates in projects and project groups. Project files are very simple conceptually. They store all data including tiles (both converted and truecolor) palettes plane mapping and so on. I will use the file extension .rgp for project files but you can use whatever you want. Retro Graphics toolkit does not check file extension for project files. Project files do not support sharing. The data that was not shared will be saved in the file and when loaded appear as one project. If you have multiple projects that share data it would be better to use a project group.
 ## Project groups
-Another cool feature is project groups. A project group is multiple projects in one file. When saving project groups I will use the file extension .rgg for project groups but you can use whatever you want. Retro Graphics toolkit does not check file extension for project groups.
+Another cool feature is project groups. A project group is multiple projects in one file. When saving project groups I will use the file extension .rgg for project groups but you can use whatever you want. Retro Graphics toolkit does not check file extension for project groups. Project groups do support sharing data.
 ## Settings/project
 The settings/project tab contains all you need to control you project and to switch what project you are on. To add more projects you simply press Append blank project and it will do just as it said.
 
