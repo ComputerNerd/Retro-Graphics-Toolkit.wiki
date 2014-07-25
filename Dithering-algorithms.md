@@ -9,8 +9,10 @@ Does not do dithering of any sort, it just picks the nearest color.
 ## Vertical dithering
 Kind of like ordered dithering but only with vertical lines.
 ## Yliluoma 1
-Not very good try Yliluoma 2 or Yliluoma 3. This could be an implentation issue rather than the fault of the algorithm described here http://bisqwit.iki.fi/story/howto/dither/jy/#PatternDitheringThePatentedAlgorithmUsedInAdobePhotoshop
+Part of the Yliluoma series of algorithms which are described here http://bisqwit.iki.fi/story/howto/dither/jy/. Old versions of Retro Graphics Toolkit had a bug with this algorithm. If you are experiencing terrible quality upgrade to the latest version of Retro Graphics Toolkit.
 ## Yliluoma 2
-Better but not as good as Yliluoma 3 also slower than Yliluoma 3
+Not as good as Yliluoma 3 also slower than Yliluoma 3
 ## Yliluoma 3
 Good ordered dithering algorithm.
+## Thomas Knoll
+Also a work of Yliluoma. Another ordered dithering algorithm.
