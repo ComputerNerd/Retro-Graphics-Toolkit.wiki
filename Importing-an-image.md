@@ -1,6 +1,6 @@
 One of my motivations for creating Retro Graphics toolkit is to make importing images a simple process but at the same time yielding high quality results.
 The first step of importing an image is getting the truecolor data into Retro Graphics Toolkit.
-To do this you must first click on File->Import image to tilemap.
+To do this you must first click on File->Tilemaps->Import image to tilemap.
 
 ![Image showing the menu item that you should click on](https://raw.githubusercontent.com/ComputerNerd/Retro-Graphics-Toolkit/master/Docs/Screenshots/ImageToTilemap.png)
 
