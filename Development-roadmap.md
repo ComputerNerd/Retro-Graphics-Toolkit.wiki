@@ -1,5 +1,4 @@
-<p>Retro Graphics Toolkit is not by any means complete. Generally speaking programs are never "complete" instead more and more features are added. Retro Graphics Toolkit is no exception to this rule.
-Here are some plans for future versions of Retro Graphics Toolkit. Don't ask when I will do it, if you want to be sure when the feature is complete submit a pull request or a patch.</p>
+<p>Here are some plans for future versions of Retro Graphics Toolkit. Don't ask when I will do it, if you want to be sure when the feature is complete submit a pull request or a patch.</p>
 Here is some features that may appear in later releases of Retro Graphics Toolkit.<br />
 * Level editing
 * Animations
