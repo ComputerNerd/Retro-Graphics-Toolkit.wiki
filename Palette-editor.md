@@ -1,0 +1,1 @@
+<p>The first tab that you see is the palette editor. This tab is what you will see at first when launching Retro Graphics Toolkit</p><p>So with that said as the name implies the main purpose of this tab is simply to edit the currently loaded palette</p><p>Also in this tab you can change some settings</p>
