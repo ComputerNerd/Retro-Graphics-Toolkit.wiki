@@ -4,6 +4,8 @@ To do this you must first click on File->Tilemaps->Import image to tilemap.
 
 ![Image showing the menu item that you should click on](https://raw.githubusercontent.com/ComputerNerd/Retro-Graphics-Toolkit/master/Docs/Screenshots/ImageToTilemap.png)
 
+Just note that if you image is not a multiple of a tile (8x8 pixels) the image will be centered to make it aligned. The border will be assigned color 0 including alpha.
+
 So you go to the plane mapping editor and are surprised to see a blank space where your imported image should go.
 Wondering why there is no image is a common mistake made by people new to Retro Graphics Toolkit.
 It is very likely that you did not make a mistake but instead you simply have not generated a palette.
