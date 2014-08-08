@@ -6,5 +6,5 @@ Here is some features that may appear in later releases of Retro Graphics Toolki
 * More color quantization algorithms.
 * More chunk formats.
 * More game consoles supported
-* Better sprite support where for example multiple sprites can be grouped on one screen to create a large object and the pixel offsets stored into a file. (mostly complete)
+* Import sprite sheet
 * Undoing (mostly complete)
