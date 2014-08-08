@@ -1,0 +1,1 @@
+Just a word of caution although most actions can be undone I may have missed some stuff. It is recommended to save a project file regularly to avoid any accidents.
