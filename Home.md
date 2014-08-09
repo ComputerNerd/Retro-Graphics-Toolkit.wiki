@@ -1,3 +1,5 @@
+Welcome to the Retro Graphics Toolkit wiki. These pages contain information on using Retro Graphics Toolkit. It is recommended that you read these pages to get a better grasp of Retro Graphics Toolkit. It may seem like a lot (over 20 pages) but they are all very short and easy to read. If anything needs clarified you can always contact me by opening up an issue, fixing the wiki yourself or reply to the Retro Graphics Toolkit forum topic.
+
 <p>There are a few programs that will import art for various Retro consoles but when it comes to converting art to currently supported systems no program does it better than Retro Graphics Toolkit.</p>
 <p>Retro Graphics Toolkit was designed from the ground up to make managing and importing art to various gaming consoles and embedded devices a breeze. With its easy to use GUI you can jump right in and if you need help I can answer questions or you can read the tutorials that are here on the wiki</p>
 <p>Features</p>
