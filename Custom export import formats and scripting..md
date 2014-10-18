@@ -12,7 +12,7 @@ Before anything else you must first define what type of format this is to do tha
 This is actually an enum that does allow you to also use the values that I put in parenthesis but I would **_highly_** recommend against it.
 If it is a different value you will get an error.
 
-## Reserved variables
+## Type specific reserved variables
 Now after defining a type you can set and use what are called reserved variables.
 What is reserved depends on the type. You do not have to use all of these.
 vflip,hflip,prio,which,loadat,offx,offy are all automatically updated in the write loop (if used) and in the read loop will be set per value just like with user defined variables.
@@ -62,7 +62,20 @@ When reading any type of data there is an array called data which contains all d
 * offx int sprite y offset
 * offy int sprite y offset
 
-### Game system enum
+## Reserved variables that apply to all types
+### Read only variables
+* reading true if importing a file
+* writting true if exporting a file
+* scripting true if this is not for importing or exporting and is instead a script that is ran in Retro Graphics Toolkit. This is for convenience you could also do
+```
+if reading==0
+    if writting==0
+    
+    endif
+endif
+```
+
+## Game system enum
 gamesystem is an enum that applies regardless of type. Values are
 * genesis (0)
 * NES (1)
