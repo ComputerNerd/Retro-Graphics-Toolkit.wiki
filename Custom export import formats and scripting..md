@@ -75,8 +75,8 @@ if reading==false&&writing==false
 endif
 ```
 * gamesystem enum Values are
-* genesis (0)
-* NES (1)
+  * genesis (0)
+  * NES (1)
 
 ## GUI variables
 You can also have custom settings that will be a gui element and can be changed per entry. To define a GUI variable first specify that it is a GUI variable by writing gui and then specify the type then define all variables that should use that type separated by a comma. 
