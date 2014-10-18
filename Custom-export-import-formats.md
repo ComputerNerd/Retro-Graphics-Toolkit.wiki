@@ -55,7 +55,7 @@ To specify all values the syntax is flexible
 Notice how I define the values first that order is not required as I use different characters for numbers and names. Also when specifying values to have a gap use a comma with nothing in it. Also you can have more names than commas the last names will just be previous value+1
 
 ## Temporary variables.
-You can also have temporary variables that will last from the time they were specified to the end of the format definition.
+You can also have temporary variables that will last from the time they were specified to the end of the format definition if not specified in a begin ... end or if in a begin ... end their scope will last only in there.
 
 You declare these by adding temp before the variable type. For the bool type after the expression is parsed if it is greater than or equal to one it's value will be set to one otherwise it is zero. You cannot use enums for these.
 
