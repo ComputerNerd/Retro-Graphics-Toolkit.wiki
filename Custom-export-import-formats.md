@@ -98,6 +98,8 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * clip(val,min,max) clips the value to that amount
 * max(a,b) returns the maximum value
 * min(a,b) returns the minimum value
+* b2t(val) big endian to host word
+* b4t(val) big endian to host int
 
 ## Special variable access
 This section does not apply to boolean variables.<br />
