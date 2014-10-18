@@ -64,7 +64,7 @@ To set the value of a temporary variable you use the equals sign here is an exam
 
 
 ## The header
-Having a header is optional to start it you must use the reserved keywords begin and end and it must be before the loop.
+Having a header is optional to start it you must use the reserved keywords begin and end. It does not matter where you put it expect don't have it in another begin ... end
 
 ## The loop
 This is where data is written and is the loop is automatic. It will loop through all data and write it using the format you specify.
