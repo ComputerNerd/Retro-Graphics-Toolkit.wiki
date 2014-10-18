@@ -1,17 +1,43 @@
-Retro Graphics Toolkit will soon feature support for loading and saving custom file formats for chunks, levels and sprites.
+Retro Graphics Toolkit will soon feature support for loading and saving custom file formats and this can also be used as a simple scripting language.
 To make these custom file formats simple to create and distribute they will be defined in a text file. The goal of the syntax is that it is easy to learn and simple. Everything is case sensitive unless otherwise specified. Expressions are phrased left to right.
 ## Specifying what the format defines
 Before anything else you must first define what type of format this is to do that you must set what is called a reserved variable (to see all reserved variables see the Reserved variables section) This reserved variable is called type and you must set it to one of the following:
-* chunk (0)
-* level (1)
-* sprite (2)
+* palette (0)
+* tile (1)
+* tilemap (2)
+* chunk (3)
+* level (4)
+* sprite (5)
 
 This is actually an enum that does allow you to also use the values that I put in parenthesis but I would **_highly_** recommend against it.
 If it is a different value you will get an error.
+
 ## Reserved variables
 Now after defining a type you can set and use what are called reserved variables.
 What is reserved depends on the type. You do not have to use all of these.
 vflip,hflip,prio,which,loadat,offx,offy are all automatically updated in the write loop (if used) and in the read loop will be set per value just like with user defined variables.
+When reading any type of data there is an array called data which contains all data that is being read.
+### Palette
+* c1 Red if genesis with a range of [0,7] Hue if NES with a range of [0,15]
+* c2 Green if genesis with a range of [0,7] Value if NES with a range of [0,3]
+* c3 Blue if genesis with a range of [0,7] Emphasis if NES with a range of [0,7]
+* r Red [0,255]
+* g Green [0,255]
+* b Blue [0,255]
+
+### Tile
+* The data array exists regardless of reading and writing.
+* amount how many tiles there are
+* bitdepth The bit depth of the tile. Unlike many other things is specified in bits instead of bytes.
+
+### tile map
+* width the width of the tile map
+* height the height of the tile map
+* prio priority
+* hflip horizontal flip
+* vflip vertical flip
+* which signifies which tile to use
+
 ### Chunk
 * width unsigned default value 16 in blocks/tiles
 * height unsigned default value 16 in blocks/tiles
@@ -36,8 +62,13 @@ vflip,hflip,prio,which,loadat,offx,offy are all automatically updated in the wri
 * offx int sprite y offset
 * offy int sprite y offset
 
+### Game system enum
+gamesystem is an enum that applies regardless of type. Values are
+* genesis (0)
+* NES (1)
+
 ## User defined variables
-You can also have custom settings that will be a gui element and can be changed per entry. There are three types of variables int, unsigned and bool. To define a variable you first specify the type then define all variables that should use that type separated by a comma.
+You can also have custom settings that will be a gui element and can be changed per entry. To define a variable you first specify the type then define all variables that should use that type separated by a comma. 
 You can also make these variables an enum which will create a drop down menu instead of a text box or check box (for bool). The syntax is simple here is an example. By default the first entry is zero.
 
     unsigned enum variable{Not solid,Top solid,Left/right/bottom solid,All solid}
@@ -46,13 +77,27 @@ The names are separated by a comma. If you must have a comma in the name escape 
 
 If you need to specify the start value you can do that like this
 
-    unsigned enum variable[1]{one,two,three}
+    unsigned enum variable(1){one,two,three}
 
 To specify all values the syntax is flexible
 
-    unsigned enum variable[1,,100]{one,two,one hundred}
+    unsigned enum variable(1,,100){one,two,one hundred}
 
 Notice how I define the values first that order is not required as I use different characters for numbers and names. Also when specifying values to have a gap use a comma with nothing in it. Also you can have more names than commas the last names will just be previous value+1
+
+## Variable types
+There are two types of variables integer and bool. For an unsigned integer write unsigned and for a signed integer write int.
+
+You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned)(size 1,2,4) so for example unsigned is equivalent to u4.
+
+## Arrays and references.
+Arrays are very useful for more complex programming. To define an array you must specify it's size. Here is an example
+
+    u1 dat[100],newdat[100]
+
+Notice how declaring the first array a certain size has nothing to do with the next variable declared.
+
+This format definition does not really have pointers per say instead there are references. To declare a reference after specifying the type add an asterisk (*) then assign it like this &variable. You can add and subtract from the reference.
 
 ## Temporary variables.
 You can also have temporary variables that will last from the time they were specified to the end of the format definition if not specified in a begin ... end or if in a begin ... end their scope will last only in there.
@@ -88,17 +133,26 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
   * write1 writes a byte. To specify unsigned add a u after the number.
   * write2 writes a word.
   * write4 writes an int.
-  * header(read/write) starts writing the header specify before loop if you have a header.
-  * loop(read/write) starts the loop
+  * header(read/write) starts writing the header specify before loop if you have a header. Only specify if you are reading/writing a file. Do not write the parenthesis.
+  * loop(read/write) starts the loop for reading and writing
+  * loop loops through the data. You can specify this in addition to loop(read/write). When reading this will be done after loopread. When writing this will be done before loopwrite.
   * amountread defines how to read amount if using a relative pointer table.
   * amountwrite same as amountread expect this time amount is being written.
-  * true = 1
-  * false = 0
 * end ends the most recent begin
+* true = 1
+* false = 0
+* if
+* else
+* endif
 
 ## Builtin functions
+* askfile() needed if you are reading/writting a file until doing so read and write will cause the program to stop in error.
+* inputvar(Message goes here) returns a variable based on user input
+* yesnoask(Message goes here) returns a bool based on user input.
 * read1() read2() read4() reads the specified amount of bytes. Return type is determined automatically.
+* read(n,*dat) reads to dat.
 * write1(val) write2(val) write4(val) writes the specified amount of bytes alternative form to begin write ... end. To specify unsigned add a u after the number.
+* write(n,*dat) writes an array.
 * clip(val,min,max) clips the value to that amount
 * max(a,b) returns the maximum value
 * min(a,b) returns the minimum value
@@ -106,6 +160,21 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * b4h(val) big endian to host int
 * writerelptr(size,[bool bigendian]) Writes a relative pointer table. Calls amountwrite. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
 * initreltab(size,[bool bigendian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
+* printtext(Text goes here,bool alert) if alert is true this will be displayed as a message box instead of to terminal
+* printvar(variable,bool alert)
+* printarray(start,bool alert)
+* resizearray(array,size)
+* exit() Stops the program early
+## Conditional statements
+The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. You must finish if statements with endif.
+
+You can use the following comparison operators.
+* < less than
+* > greater than
+* <= less than or equal to
+* >= greater than or equal to
+* == equal to
+* != not equal to
 
 ## Special variable access
 This section does not apply to boolean variables.<br />
