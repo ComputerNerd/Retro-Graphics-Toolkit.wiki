@@ -11,6 +11,7 @@ If it is a different value you will get an error.
 ## Reserved variables
 Now after defining a type you can set and use what are called reserved variables.
 What is reserved depends on the type. You do not have to use all of these.
+vflip,hflip,prio,which,loadat are all automatically updated in the write loop and in the read loop will be set per value just like with user defined variables.
 ### Chunk
 * width unsigned default value 16 in blocks/tiles
 * height unsigned default value 16 in blocks/tiles
@@ -24,6 +25,7 @@ What is reserved depends on the type. You do not have to use all of these.
 * width unsigned sets the width of the level must be specified
 * height unsigned sets the height of the level must be specified
 * which sets which tile, block or chunk to use
+
 ### Sprite
 * width unsigned the width of the sprite
 * height unsigned the height of the sprite
@@ -35,7 +37,33 @@ What is reserved depends on the type. You do not have to use all of these.
 * amount unsigned how many sprites there are
 
 ## User defined variables
-You can also have custom settings. There are three types of variables int, unsigned and bool. To define a variable you first specify the type then define all variables that should use that type separated by a comma.
+You can also have custom settings that will be a gui element and can be changed per entry. There are three types of variables int, unsigned and bool. To define a variable you first specify the type then define all variables that should use that type separated by a comma.
+You can also make these variables an enum which will create a drop down menu instead of a text box or check box (for bool). The syntax is simple here is an example. By default the first entry is zero.
+
+    unsigned enum variable{Not solid,Top solid,Left/right/bottom solid,All solid}
+
+The names are separated by a comma. If you must have a comma in the name escape it with a backslash note that the sequence \, is specifically looked for so you don't need to use two backslashes to get one.
+
+If you need to specify the start value you can do that like this
+
+    unsigned enum variable[1]{one,two,three}
+
+To specify all values the syntax is flexible
+
+    unsigned enum variable[1,,100]{one,two,one hundred}
+
+Notice how I define the values first that order is not required as I use different characters for numbers and names. Also when specifying values to have a gap use a comma with nothing in it. Also you can have more names than commas the last names will just be previous value+1
+
+## Temporary variables.
+You can also have temporary variables that will last from the time they were specified to the end of the format definition.
+
+You declare these by adding temp before the variable type. For the bool type after the expression is parsed if it is greater than or equal to one it's value will be set to one otherwise it is zero. You cannot use enums for these.
+
+To set the value of a temporary variable you use the equals sign here is an example
+
+    temp unsigned x=read1()
+    x=x*5/2
+
 
 ## The header
 Having a header is optional to start it you must use the reserved keywords begin and end and it must be before the loop.
@@ -57,10 +85,19 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 
 ## Reserved keywords
 * begin (action) where action is
-  * write(1,2,4) specify one of those numbers
-  * header starts writing the header specify before loop if you have a header.
-  * loop starts the loop
+  * write1 writes a byte.
+  * write2 writes a word.
+  * write4 writes an int.
+  * header(read/write) starts writing the header specify before loop if you have a header.
+  * loop(read/write) starts the loop
 * end ends the most recent begin
+
+## Builtin functions
+* read1() read2() read4() reads the specified amount of bytes
+* write1(val) write2(val) write4(val) writes the specified amount of bytes alternative form to begin write ... end
+* clip(val,min,max) clips the value to that amount
+* max(a,b) returns the maximum value
+* min(a,b) returns the minimum value
 
 ## Special variable access
 This section does not apply to boolean variables.<br />
