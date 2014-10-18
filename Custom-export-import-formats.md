@@ -102,8 +102,8 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * clip(val,min,max) clips the value to that amount
 * max(a,b) returns the maximum value
 * min(a,b) returns the minimum value
-* b2t(val) big endian to host word
-* b4t(val) big endian to host int
+* b2h(val) big endian to host word
+* b4h(val) big endian to host int
 * writerelptr(size,[bool bigendian]) Writes a relative pointer table. Calls amountwrite. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
 * initreltab(size,[bool bigendian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
 
