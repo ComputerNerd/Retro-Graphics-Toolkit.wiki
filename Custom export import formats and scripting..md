@@ -145,6 +145,7 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 
 ## Reserved keywords
 * begin (action) where action is
+  * main start of program
   * write1 writes a byte. To specify unsigned add a u after the number.
   * write2 writes a word.
   * write4 writes an int.
@@ -159,6 +160,8 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * if
 * else
 * endif
+* while
+* endw ends the while loop
 
 ## Builtin functions
 * askfile() needed if you are reading/writting a file until doing so read and write will cause the program to stop in error.
@@ -210,6 +213,9 @@ You can use the following comparison operators.
 
 The reason comparisons have higher priority is so that you can write x==y||y==z as an example.
 
+## While loops
+While loops work similar to if statements except the loop will continue until the expression evaluates false.
+
 ## Special variable access
 This section does not apply to boolean variables.<br />
 There are multiple ways to access the same variable instead of just typing the variable name which gets the entire value in little endian order. All special access is prefix with a period. They can also be combined and will be parsed left to right.
@@ -217,6 +223,8 @@ There are multiple ways to access the same variable instead of just typing the v
 * w converts to a word
 * B converts to big endian
 * (number 0 to 31) access the bit is equivalent to variable>>n&1 You can also specify a range by doing .n-m where n and m are integers This is equivalent to variable>>min(n,m)&((1<<(max(n,m)+1))-1)
+* s size of variable/element
+* e (arrays only) number of elements
 
 ## Comments
 To insert a comment you must begin it with a # and everything until the end of line will be a comment
