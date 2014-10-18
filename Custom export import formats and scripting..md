@@ -189,7 +189,8 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * resizeArray(array,size)
 * exit() Stops the program early
 * rgbToPalSetEntry(r,g,b,entry) applies only when acting on a palette.
-
+* abs(val) integer absolute value
+* fabs(double val)
 ## User functions
 You can also make your own functions. The syntax is:
 
