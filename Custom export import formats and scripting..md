@@ -68,10 +68,8 @@ When reading any type of data there is an array called data which contains all d
 * writing true if exporting a file
 * scripting true if this is not for importing or exporting and is instead a script that is ran in Retro Graphics Toolkit. This is for convenience you could also do
 ```
-if reading==false
-    if writing==false
-    
-    endif
+if reading==false&&writing==false
+    # do stuff
 endif
 ```
 
