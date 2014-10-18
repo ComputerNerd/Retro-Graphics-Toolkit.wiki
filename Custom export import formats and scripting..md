@@ -78,11 +78,11 @@ endif
 * genesis (0)
 * NES (1)
 
-## User defined variables
-You can also have custom settings that will be a gui element and can be changed per entry. To define a variable you first specify the type then define all variables that should use that type separated by a comma. 
+## GUI variables
+You can also have custom settings that will be a gui element and can be changed per entry. To define a GUI variable first specify that it is a GUI variable by writing gui and then specify the type then define all variables that should use that type separated by a comma. 
 You can also make these variables an enum which will create a drop down menu instead of a text box or check box (for bool). The syntax is simple here is an example. By default the first entry is zero.
 
-    unsigned enum variable{Not solid,Top solid,Left/right/bottom solid,All solid}
+    gui unsigned enum variable{Not solid,Top solid,Left/right/bottom solid,All solid}
 
 The names are separated by a comma. If you must have a comma in the name escape it with a backslash note that the sequence \, is specifically looked for so you don't need to use two backslashes to get one.
 
@@ -101,6 +101,17 @@ There are three types of variables integer, double and bool. For an unsigned int
 
 You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned s if signed)(size 1,2,4) so for example unsigned is equivalent to u4.
 
+## Variables.
+
+You can also have variables that will last from the time they were specified to the end of the format definition if not specified in a begin ... end or if in a begin ... end their scope will last only in there.
+
+For the bool type after the expression is parsed if it is greater than or equal to one it's value will be set to one otherwise it is zero. You cannot use enums for these.
+
+To set the value of a variable you use the equals sign here is an example
+
+    unsigned x=read1()
+    x=x*5/2
+
 ## Arrays and references.
 Arrays are very useful for more complex programming. To define an array you must specify it's size. Here is an example
 
@@ -113,19 +124,6 @@ This format definition does not really have pointers per say instead there are r
 To access an element of an array or reference use the same square brackets after the variable name that you used to declare the variable. 
 
 **The first element of an array is zero**
-
-## Temporary variables.
-
-This only applies to import/export scripts as non temporary user variables will generate an user interface for those to be set. When scripting the script is ran and finished and there is no time to set any of these as a variable so temp will simply be ignored.
-
-You can also have temporary variables that will last from the time they were specified to the end of the format definition if not specified in a begin ... end or if in a begin ... end their scope will last only in there.
-
-You declare these by adding temp before the variable type. For the bool type after the expression is parsed if it is greater than or equal to one it's value will be set to one otherwise it is zero. You cannot use enums for these.
-
-To set the value of a temporary variable you use the equals sign here is an example
-
-    temp unsigned x=read1()
-    x=x*5/2
 
 ## The header
 Having a header is optional to start it you must use the reserved keywords begin and end. It does not matter where you put it expect don't have it in another begin ... end
