@@ -65,11 +65,11 @@ When reading any type of data there is an array called data which contains all d
 ## Reserved variables that apply to all types
 ### Read only variables
 * reading true if importing a file
-* writting true if exporting a file
+* writing true if exporting a file
 * scripting true if this is not for importing or exporting and is instead a script that is ran in Retro Graphics Toolkit. This is for convenience you could also do
 ```
-if reading==0
-    if writting==0
+if reading==false
+    if writing==false
     
     endif
 endif
