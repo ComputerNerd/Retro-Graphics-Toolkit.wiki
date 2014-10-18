@@ -181,16 +181,24 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * alertarray(array,[title optionally goes here])
 * resizearray(array,size)
 * exit() Stops the program early
+
 ## Conditional statements
 The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. You must finish if statements with endif.
 
 You can use the following comparison operators.
+### high priority
 * < less than
 * > greater than
 * <= less than or equal to
 * >= greater than or equal to
 * == equal to
 * != not equal to
+
+### low priority
+* || logical or
+* && logical and
+
+The reason comparisons have higher priority is so that you can write x==y||y==z as an example.
 
 ## Special variable access
 This section does not apply to boolean variables.<br />
