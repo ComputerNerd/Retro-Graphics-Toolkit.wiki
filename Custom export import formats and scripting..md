@@ -173,9 +173,12 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * b4h(val) big endian to host int
 * writerelptr(size,[bool bigendian]) Writes a relative pointer table. Calls amountwrite. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
 * initreltab(size,[bool bigendian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
-* printtext(Text goes here,bool alert) if alert is true this will be displayed as a message box instead of to terminal
-* printvar(variable,bool alert)
-* printarray(start,bool alert)
+* printtext(Text goes here)
+* printvar(variable)
+* printarray(start)
+* alerttext(Text goes here,[title optionally goes here])
+* alertvar(variable,[title optionally goes here])
+* alertarray(array,[title optionally goes here])
 * resizearray(array,size)
 * exit() Stops the program early
 ## Conditional statements
