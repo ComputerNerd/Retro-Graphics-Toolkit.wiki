@@ -88,6 +88,7 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
   * write4 writes an int.
   * header(read/write) starts writing the header specify before loop if you have a header.
   * loop(read/write) starts the loop
+  * amountread defines how to read amount if using a relative pointer table.
 * end ends the most recent begin
 
 ## Builtin functions
@@ -98,6 +99,8 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * min(a,b) returns the minimum value
 * b2t(val) big endian to host word
 * b4t(val) big endian to host int
+* writerelptr(size,[endian]) Writes a relative pointer table to each entry if amountfirst=1 an optimization will take place for empty entries where it just writes zero. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
+* initreltab(size,[endian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
 
 ## Special variable access
 This section does not apply to boolean variables.<br />
