@@ -15,7 +15,6 @@ vflip,hflip,prio,which,loadat are all automatically updated in the write loop an
 ### Chunk
 * width unsigned default value 16 in blocks/tiles
 * height unsigned default value 16 in blocks/tiles
-* prio boolean sets priority
 * hflip boolean sets if the tile or entire block should be flipped horizontally
 * vflip boolean same as hflip but vertically
 * which unsigned sets which tile or block to use
@@ -29,7 +28,6 @@ vflip,hflip,prio,which,loadat are all automatically updated in the write loop an
 ### Sprite
 * width unsigned the width of the sprite
 * height unsigned the height of the sprite
-* prio boolean sets priority
 * hflip boolean sets if the sprite should be flipped horizontally
 * vflip boolean same as hflip but vertically
 * which unsigned sets which tile the sprite starts with
