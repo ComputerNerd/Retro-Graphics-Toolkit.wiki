@@ -36,6 +36,7 @@ When reading any type of data there is an array called data which contains all d
 * prio priority
 * hflip horizontal flip
 * vflip vertical flip
+* palrow which palette row the tile uses
 * which signifies which tile to use
 
 ### Chunk
@@ -61,20 +62,19 @@ When reading any type of data there is an array called data which contains all d
 * amount unsigned how many sprites there are
 * offx int sprite y offset
 * offy int sprite y offset
+* palrow which palette row the sprite uses
 
 ## Reserved variables that apply to all types
 ### Read only variables
-* reading true if importing a file
-* writing true if exporting a file
-* scripting true if this is not for importing or exporting and is instead a script that is ran in Retro Graphics Toolkit. This is for convenience you could also do
+* reading bool true if importing a file
+* writing bool true if exporting a file
+* scripting bool true if this is not for importing or exporting and is instead a script that is ran in Retro Graphics Toolkit. This is for convenience you could also do
 ```
 if reading==false&&writing==false
     # do stuff
 endif
 ```
-
-## Game system enum
-gamesystem is an enum that applies regardless of type. Values are
+* gamesystem enum Values are
 * genesis (0)
 * NES (1)
 
@@ -97,9 +97,9 @@ To specify all values the syntax is flexible
 Notice how I define the values first that order is not required as I use different characters for numbers and names. Also when specifying values to have a gap use a comma with nothing in it. Also you can have more names than commas the last names will just be previous value+1
 
 ## Variable types
-There are two types of variables integer and bool. For an unsigned integer write unsigned and for a signed integer write int.
+There are three types of variables integer, double and bool. For an unsigned integer write unsigned and for a signed integer write int.
 
-You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned)(size 1,2,4) so for example unsigned is equivalent to u4.
+You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned s if signed)(size 1,2,4) so for example unsigned is equivalent to u4.
 
 ## Arrays and references.
 Arrays are very useful for more complex programming. To define an array you must specify it's size. Here is an example
@@ -110,7 +110,14 @@ Notice how declaring the first array a certain size has nothing to do with the n
 
 This format definition does not really have pointers per say instead there are references. To declare a reference after specifying the type add an asterisk (*) then assign it like this &variable. You can add and subtract from the reference.
 
+To access an element of an array or reference use the same square brackets after the variable name that you used to declare the variable. 
+
+**The first element of an array is zero**
+
 ## Temporary variables.
+
+This only applies to import/export scripts as non temporary user variables will generate an user interface for those to be set. When scripting the script is ran and finished and there is no time to set any of these as a variable so temp will simply be ignored.
+
 You can also have temporary variables that will last from the time they were specified to the end of the format definition if not specified in a begin ... end or if in a begin ... end their scope will last only in there.
 
 You declare these by adding temp before the variable type. For the bool type after the expression is parsed if it is greater than or equal to one it's value will be set to one otherwise it is zero. You cannot use enums for these.
@@ -119,7 +126,6 @@ To set the value of a temporary variable you use the equals sign here is an exam
 
     temp unsigned x=read1()
     x=x*5/2
-
 
 ## The header
 Having a header is optional to start it you must use the reserved keywords begin and end. It does not matter where you put it expect don't have it in another begin ... end
@@ -169,16 +175,24 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * min(a,b) returns the minimum value
 * b2h(val) big endian to host word
 * b4h(val) big endian to host int
-* writerelptr(size,[bool bigendian]) Writes a relative pointer table. Calls amountwrite. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
-* initreltab(size,[bool bigendian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
-* printtext(Text goes here)
-* printvar(variable)
-* printarray(start)
-* alerttext(Text goes here,[title optionally goes here])
-* alertvar(variable,[title optionally goes here])
-* alertarray(array,[title optionally goes here])
-* resizearray(array,size)
+* writeRelPtr(size,[bool bigendian]) Writes a relative pointer table. Calls amountwrite. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
+* initRelTab(size,[bool bigendian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
+* printText(Text goes here)
+* printVar(variable)
+* printArray(start)
+* alertText(Text goes here,[title optionally goes here])
+* alertVar(variable,[title optionally goes here])
+* alertArray(array,[title optionally goes here])
+* resizeArray(array,size)
 * exit() Stops the program early
+* rgbToPalSetEntry(r,g,b,entry) applies only when acting on a palette.
+
+## User functions
+You can also make your own functions. The syntax is:
+
+    func returnType functionName(paramaters)
+
+If the function does not return anything write void as return type. To end the function finish it off with endfunc
 
 ## Conditional statements
 The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. You must finish if statements with endif.
