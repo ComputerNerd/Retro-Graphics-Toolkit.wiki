@@ -11,7 +11,7 @@ If it is a different value you will get an error.
 ## Reserved variables
 Now after defining a type you can set and use what are called reserved variables.
 What is reserved depends on the type. You do not have to use all of these.
-vflip,hflip,prio,which,loadat are all automatically updated in the write loop and in the read loop will be set per value just like with user defined variables.
+vflip,hflip,prio,which,loadat,offx,offy are all automatically updated in the write loop (if used) and in the read loop will be set per value just like with user defined variables.
 ### Chunk
 * width unsigned default value 16 in blocks/tiles
 * height unsigned default value 16 in blocks/tiles
