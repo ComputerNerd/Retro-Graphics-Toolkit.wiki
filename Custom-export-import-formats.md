@@ -33,6 +33,8 @@ vflip,hflip,prio,which,loadat are all automatically updated in the write loop an
 * which unsigned sets which tile the sprite starts with
 * loadat unsigned sets offset for tile loading
 * amount unsigned how many sprites there are
+* offx int sprite y offset
+* offy int sprite y offset
 
 ## User defined variables
 You can also have custom settings that will be a gui element and can be changed per entry. There are three types of variables int, unsigned and bool. To define a variable you first specify the type then define all variables that should use that type separated by a comma.
@@ -83,23 +85,24 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 
 ## Reserved keywords
 * begin (action) where action is
-  * write1 writes a byte.
+  * write1 writes a byte. To specify unsigned add a u after the number.
   * write2 writes a word.
   * write4 writes an int.
   * header(read/write) starts writing the header specify before loop if you have a header.
   * loop(read/write) starts the loop
   * amountread defines how to read amount if using a relative pointer table.
+  * amountwrite same as amountread expect this time amount is being written.
 * end ends the most recent begin
 
 ## Builtin functions
-* read1() read2() read4() reads the specified amount of bytes
-* write1(val) write2(val) write4(val) writes the specified amount of bytes alternative form to begin write ... end
+* read1() read2() read4() reads the specified amount of bytes. Return type is determined automatically.
+* write1(val) write2(val) write4(val) writes the specified amount of bytes alternative form to begin write ... end. To specify unsigned add a u after the number.
 * clip(val,min,max) clips the value to that amount
 * max(a,b) returns the maximum value
 * min(a,b) returns the minimum value
 * b2t(val) big endian to host word
 * b4t(val) big endian to host int
-* writerelptr(size,[endian]) Writes a relative pointer table to each entry if amountfirst=1 an optimization will take place for empty entries where it just writes zero. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
+* writerelptr(size,[endian]) Writes a relative pointer table. Calls amountwrite. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
 * initreltab(size,[endian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
 
 ## Special variable access
