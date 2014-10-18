@@ -75,7 +75,7 @@ Here is an example
 
     begin write2
         prio
-        which.b&2047<<1
+        which.w.B.0-10<<1
         hflip<<12
     end
 
