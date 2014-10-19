@@ -5,9 +5,10 @@ The first line of code must define what type of format this is to do that you mu
 * palette (0)
 * tile (1)
 * tilemap (2)
-* chunk (3)
-* level (4)
-* sprite (5)
+* block (3)
+* chunk (4)
+* level (5)
+* sprite (6)
 
 This is actually an enum however you can also use the values that I put in parenthesis but I would **_highly_** recommend against it.
 If it is a different value you will get an error.
@@ -40,6 +41,16 @@ When reading any type of data there is an array called data which contains all d
 * vflip vertical flip
 * palrow which palette row the tile uses
 * which signifies which tile to use
+
+### Block
+* width the width of each block in tiles
+* height the height of each block in tiles
+* prio priority
+* hflip horizontal flip
+* vflip vertical flip
+* palrow which palette row the tile uses
+* which signifies which tile to use
+* amount how many blocks there are
 
 ### Chunk
 * width unsigned default value 16 in blocks/tiles
