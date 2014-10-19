@@ -17,6 +17,7 @@ Now after defining a type you can set and use what are called reserved variables
 What is reserved depends on the type. You do not have to use all of these.
 vflip,hflip,prio,which,loadat,offx,offy are all automatically updated in the write loop (if used) and in the read loop will be set per value just like with user defined variables.
 When reading any type of data there is an array called data which contains all data that is being read.
+
 ### Palette
 * c1 Red if genesis with a range of [0,7] Hue if NES with a range of [0,15]
 * c2 Green if genesis with a range of [0,7] Value if NES with a range of [0,3]
@@ -24,13 +25,14 @@ When reading any type of data there is an array called data which contains all d
 * r Red [0,255]
 * g Green [0,255]
 * b Blue [0,255]
+* entry which palette entry is used in the loop
 
 ### Tile
 * The data array exists regardless of reading and writing.
 * amount how many tiles there are
 * bitdepth The bit depth of the tile. Unlike many other things is specified in bits instead of bytes.
 
-### tile map
+### Tile map
 * width the width of the tile map
 * height the height of the tile map
 * prio priority
@@ -101,7 +103,7 @@ There are three types of variables integer, double and bool. For an unsigned int
 
 You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned s if signed)(size 1,2,4) so for example unsigned is equivalent to u4.
 
-## Variables.
+## Variables
 The scope of the variable depends on where it was defined. As an example if it were defined in an if statement after the endif the variable is out of scope.
 
 For the bool type after the expression is parsed if it is greater than or equal to one it's value will be set to one otherwise it is zero. You cannot use enums for these.
@@ -110,6 +112,8 @@ To set the value of a variable you use the equals sign here is an example
 
     unsigned x=read1()
     x=x*5/2
+
+When doing an expression with multiple types the expression will be calculated with biggest variable type and when assigned or passed to a function it will be converted. Signed has priority over unsigned and double has priority over integer and integer has priority over bool. When going from double to integer the decimal is truncated.
 
 ## Global variables
 Global variables are defined by not putting them instead a begin ... end statement
@@ -160,10 +164,12 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * true = 1
 * false = 0
 * if
+* eif
 * else
 * endif
 * while
 * endw ends the while loop
+*endfunc end of function
 
 ## Builtin functions
 * askfile() needed if you are reading/writting a file until doing so read and write will cause the program to stop in error.
@@ -191,6 +197,7 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * rgbToPalSetEntry(r,g,b,entry) applies only when acting on a palette.
 * abs(val) integer absolute value
 * fabs(double val)
+
 ## User functions
 You can also make your own functions. The syntax is:
 
@@ -199,7 +206,7 @@ You can also make your own functions. The syntax is:
 If the function does not return anything write void as return type. To end the function finish it off with endfunc
 
 ## Conditional statements
-The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. You must finish if statements with endif.
+The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. If you want more beyond if and else you the eif keyword You must finish if statements with endif.
 
 You can use the following comparison operators.
 ### high priority
@@ -228,6 +235,26 @@ There are multiple ways to access the same variable instead of just typing the v
 * (number 0 to 31) access the bit is equivalent to variable>>n&1 You can also specify a range by doing .n-m where n and m are integers This is equivalent to variable>>min(n,m)&((1<<(max(n,m)+1))-1)
 * s size of variable/element
 * e (arrays only) number of elements
+
+## Unarys
+* + add
+* - subtract
+* * multiply
+* / divide
+* % module
+* & bitwise and
+* && logical and
+* | bitwise inclusive or
+* || logical inclusive or
+* ^ bitwise exclusive or
+
+## Compound assignments
+You can use an unary before the equals sign to do a compound assignment. Here is an example
+
+    x+=y
+
+## Syntax 
+The Retro Graphics Toolkit scripting language in that newlines do have meaning. Think of it as the semicolon in C is replaced with a newline
 
 ## Comments
 To insert a comment you must begin it with a # and everything until the end of line will be a comment
