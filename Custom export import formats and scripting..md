@@ -1,5 +1,5 @@
 Retro Graphics Toolkit will soon feature support for loading and saving custom file formats and this can also be used as a simple scripting language.
-To make these custom file formats simple to create and distribute they will be defined in a text file. The goal of the syntax is that it is easy to learn and simple. Everything is case sensitive unless otherwise specified. Expressions are phrased left to right.
+To make these custom file formats simple to create and distribute they will be defined in a text file. The goal of the syntax is that it is easy to learn and simple. Everything is case sensitive unless otherwise specified.
 ## Specifying what the format defines
 Before anything else you must first define what type of format this is to do that you must set what is called a reserved variable (to see all reserved variables see the Reserved variables section) This reserved variable is called type and you must set it to one of the following:
 * palette (0)
@@ -143,7 +143,7 @@ Here is an example
 
     begin write2
         prio
-        which.w.B.0-10<<1
+        which.w.B.0_10<<1
         hflip<<12
     end
 
@@ -232,7 +232,7 @@ There are multiple ways to access the same variable instead of just typing the v
 * b converts to a byte
 * w converts to a word
 * B converts to big endian
-* (number 0 to 31) access the bit is equivalent to variable>>n&1 You can also specify a range by doing .n-m where n and m are integers This is equivalent to variable>>min(n,m)&((1<<(max(n,m)+1))-1)
+* (number 0 to 31) access the bit is equivalent to variable>>n&1 You can also specify a range by doing .n_m where n and m are integers This is equivalent to variable>>min(n,m)&((1<<(max(n,m)+1))-1)
 * s size of variable/element
 * e (arrays only) number of elements
 
@@ -246,7 +246,9 @@ There are multiple ways to access the same variable instead of just typing the v
 * && logical and
 * | bitwise inclusive or
 * || logical inclusive or
-* ^ bitwise exclusive or
+* @ bitwise exclusive or
+* ^ power follow syntax of n^m in other words you must have a number before and after this.
+* ` bitwise not
 
 ## Compound assignments
 You can use an unary before the equals sign to do a compound assignment. Here is an example
@@ -254,7 +256,23 @@ You can use an unary before the equals sign to do a compound assignment. Here is
     x+=y
 
 ## Syntax 
-The Retro Graphics Toolkit scripting language in that newlines do have meaning. Think of it as the semicolon in C is replaced with a newline
+The Retro Graphics Toolkit scripting language in that newlines do have meaning. Think of it as the semicolon in C is replaced with a newline.
+
+## Order of operations.
+Order of operations are respected in expressions and follow standard math rules with some additions
+### Highest
+Parenthesis
+### Second highest
+exponents
+### Third highest
+multiplication
+division
+module
+### lowest
+add
+subtract
+bitwise
+comparisons (which also have priority)
 
 ## Comments
 To insert a comment you must begin it with a # and everything until the end of line will be a comment
