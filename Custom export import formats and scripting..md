@@ -249,6 +249,7 @@ There are multiple ways to access the same variable instead of just typing the v
 * @ bitwise exclusive or
 * ^ power follow syntax of n^m in other words you must have a number before and after this.
 * ` bitwise not
+* ! logical not
 
 ## Compound assignments
 You can use an unary before the equals sign to do a compound assignment. Here is an example
