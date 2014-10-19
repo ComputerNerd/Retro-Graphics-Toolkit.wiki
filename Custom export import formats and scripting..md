@@ -9,7 +9,7 @@ Before anything else you must first define what type of format this is to do tha
 * level (4)
 * sprite (5)
 
-This is actually an enum that does allow you to also use the values that I put in parenthesis but I would **_highly_** recommend against it.
+This is actually an enum however you can also use the values that I put in parenthesis but I would **_highly_** recommend against it.
 If it is a different value you will get an error.
 
 ## Type specific reserved variables
@@ -98,6 +98,12 @@ To specify all values the syntax is flexible
 
 Notice how I define the values first that order is not required as I use different characters for numbers and names. Also when specifying values to have a gap use a comma with nothing in it. Also you can have more names than commas the last names will just be previous value+1
 
+You can also define a ``friendly name" instead of the variable name being used to do you use this syntax
+
+    type variable<Text goes here>
+
+These can be used with enums
+
 ## Variable types
 There are three types of variables integer, double and bool. For an unsigned integer write unsigned and for a signed integer write int.
 
@@ -116,7 +122,7 @@ To set the value of a variable you use the equals sign here is an example
 When doing an expression with multiple types the expression will be calculated with biggest variable type and when assigned or passed to a function it will be converted. Signed has priority over unsigned and double has priority over integer and integer has priority over bool. When going from double to integer the decimal is truncated.
 
 ## Global variables
-Global variables are defined by not putting them instead a begin ... end statement
+Global variables are defined by not putting them instead a begin ... end statement. You can set it's value in the declaration but it must simplify completely. Global variables are phrased top to bottom before the program starts you can use have a global variable below it.
 
 ## Arrays and references.
 Arrays are very useful for more complex programming. To define an array you must specify it's size. Here is an example
