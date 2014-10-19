@@ -1,7 +1,7 @@
 Retro Graphics Toolkit will soon feature support for loading and saving custom file formats and this can also be used as a simple scripting language.
 To make these custom file formats simple to create and distribute they will be defined in a text file. The goal of the syntax is that it is easy to learn and simple. Everything is case sensitive unless otherwise specified.
 ## Specifying what the format defines
-Before anything else you must first define what type of format this is to do that you must set what is called a reserved variable (to see all reserved variables see the Reserved variables section) This reserved variable is called type and you must set it to one of the following:
+The first line of code must define what type of format this is to do that you must set what is called a special variable. This special variable is called type and you must set it to one of the following:
 * palette (0)
 * tile (1)
 * tilemap (2)
