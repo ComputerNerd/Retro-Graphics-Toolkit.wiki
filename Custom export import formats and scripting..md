@@ -262,17 +262,18 @@ The Retro Graphics Toolkit scripting language in that newlines do have meaning. 
 Order of operations are respected in expressions and follow standard math rules with some additions
 ### Highest
 Parenthesis
+Functions
 ### Second highest
-exponents
+Exponents
 ### Third highest
-multiplication
-division
-module
+Multiplication
+Division
+Module
 ### lowest
-add
-subtract
-bitwise
-comparisons (which also have priority)
+Add
+Subtract
+Bitwise
+Comparisons (which also have priority)
 
 ## Comments
 To insert a comment you must begin it with a # and everything until the end of line will be a comment
