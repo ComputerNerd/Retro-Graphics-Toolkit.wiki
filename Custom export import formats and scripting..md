@@ -85,7 +85,7 @@ When reading any type of data there is an array called data which contains all d
 ```
 if reading==false&&writing==false
     # do stuff
-endif
+end
 ```
 * gamesystem enum Values are
   * genesis (0)
@@ -121,7 +121,7 @@ There are three types of variables integer, double and bool. For an unsigned int
 You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned s if signed)(size 1,2,4) so for example unsigned is equivalent to u4.
 
 ## Variables
-The scope of the variable depends on where it was defined. As an example if it were defined in an if statement after the endif the variable is out of scope.
+The scope of the variable depends on where it was defined. As an example if it were defined in an if statement after the end the variable is out of scope.
 
 For the bool type after the expression is parsed if it is greater than or equal to one it's value will be set to one otherwise it is zero. You cannot use enums for these.
 
@@ -217,10 +217,10 @@ You can also make your own functions. The syntax is:
 
     func returnType functionName(paramaters)
 
-If the function does not return anything write void as return type. To end the function finish it off with endfunc
+If the function does not return anything write void as return type. To end the function finish it off with end
 
 ## Conditional statements
-The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. If you want more beyond if and else you the eif keyword You must finish if statements with endif.
+The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. If you want more beyond if and else you the eif keyword You must finish if statements with end.
 
 You can use the following comparison operators see order of operations to learn about precedence of these.
 * < less than
