@@ -9,6 +9,7 @@ The first line of code must define what type of format this is to do that you mu
 * chunk (4)
 * level (5)
 * sprite (6)
+* script (7)
 
 This is actually an enum however you can also use the values that I put in parenthesis but I would **_highly_** recommend against it.
 If it is a different value you will get an error.
@@ -77,8 +78,8 @@ When reading any type of data there is an array called data which contains all d
 * offy int sprite y offset
 * palrow which palette row the sprite uses
 
-## Script
-Provides access to all variables this type cannot be used for importing and exporting.
+### Script
+Provides access to all variables this type cannot be used for importing and exporting. That is begin loop and begin header will not be executed.
 
 ## Reserved variables that apply to all types
 ### Read only variables
