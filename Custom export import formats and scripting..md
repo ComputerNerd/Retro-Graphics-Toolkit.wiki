@@ -122,7 +122,7 @@ These can be used with enums
 ## Variable types
 There are three types of variables integer, double and bool. For an unsigned integer write unsigned and for a signed integer write int.
 
-You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned s if signed)(size 1,2,4) so for example unsigned is equivalent to u4.
+You can also specify variable size if you are not satisfied with the default (4 bytes). To do this use this format (u if unsigned s if signed)(size 1,2,4,8) so for example unsigned is equivalent to u4.
 
 ## Variables
 The scope of the variable depends on where it was defined. As an example if it were defined in an if statement after the end the variable is out of scope.
@@ -159,7 +159,7 @@ Having a header is optional to start it you must use the reserved keywords begin
 This is where data is written and is the loop is automatic. It will loop through all data and write it using the format you specify.
 
 ## Writing data
-To write data you must define what should be written and it's size in bytes valid values are 1,2 and 4.
+To write data you must define what should be written and it's size in bytes valid values are 1,2,4 and 8.
 Here is an example
 
     begin write2
@@ -176,6 +176,7 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
   * write1 writes a byte. To specify unsigned add a u after the number.
   * write2 writes a word.
   * write4 writes an int.
+  * write8 writes a long.
   * header(read/write) starts writing the header specify before loop if you have a header. Only specify if you are reading/writing a file. Do not write the parenthesis.
   * loop(read/write) starts the loop for reading and writing
   * loop loops through the data. You can specify this in addition to loop(read/write). When reading this will be done after loopread. When writing this will be done before loopwrite.
@@ -193,15 +194,16 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
 * askfile() needed if you are reading/writting a file until doing so read and write will cause the program to stop in error.
 * inputvar(Message goes here) returns a variable based on user input
 * yesnoask(Message goes here) returns a bool based on user input.
-* read1() read2() read4() reads the specified amount of bytes. Return type is determined automatically.
+* read1() read2() read4() read8() reads the specified amount of bytes. Return type is determined automatically.
 * read(n,*dat) reads to dat.
-* write1(val) write2(val) write4(val) writes the specified amount of bytes alternative form to begin write ... end. To specify unsigned add a u after the number.
+* write1(val) write2(val) write4(val) write8(val) writes the specified amount of bytes alternative form to begin write ... end. To specify unsigned add a u after the number.
 * write(n,*dat) writes an array.
 * clip(val,min,max) clips the value to that amount
 * max(a,b) returns the maximum value
 * min(a,b) returns the minimum value
 * b2h(val) big endian to host word
 * b4h(val) big endian to host int
+* b8h(val) big endian to host long
 * writeRelPtr(size,[bool bigendian]) Writes a relative pointer table. Calls amountwrite. The second parameter size can be 1,2 or 4 tells how many bytes the table is. The last parameter is optional and only applies if size is greater than one. 
 * initRelTab(size,[bool bigendian]) see writerelptr for parameter meaning. Modifies loop behavior so that after what you defined amountread to be is called the loop will be ran amount times.
 * printText(Text goes here)
