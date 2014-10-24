@@ -77,6 +77,9 @@ When reading any type of data there is an array called data which contains all d
 * offy int sprite y offset
 * palrow which palette row the sprite uses
 
+## Script
+Provides access to all variables this type cannot be used for importing and exporting.
+
 ## Reserved variables that apply to all types
 ### Read only variables
 * reading bool true if importing a file
