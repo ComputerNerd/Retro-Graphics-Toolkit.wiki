@@ -177,16 +177,13 @@ The newline specifies that what everything should be inclusive OR'd together. Yo
   * loop loops through the data. You can specify this in addition to loop(read/write). When reading this will be done after loopread. When writing this will be done before loopwrite.
   * amountread defines how to read amount if using a relative pointer table.
   * amountwrite same as amountread expect this time amount is being written.
-* end ends the most recent begin
+* end ends the most recent begin if statement while loop and function.
 * true = 1
 * false = 0
 * if
 * eif
 * else
-* endif
 * while
-* endw ends the while loop
-*endfunc end of function
 
 ## Builtin functions
 * askfile() needed if you are reading/writting a file until doing so read and write will cause the program to stop in error.
@@ -225,20 +222,16 @@ If the function does not return anything write void as return type. To end the f
 ## Conditional statements
 The parser supports if statements using the if keyword. It works by evaluating to a bool and if true will do the statement otherwise if existing the else statement. If you want more beyond if and else you the eif keyword You must finish if statements with endif.
 
-You can use the following comparison operators.
-### high priority
+You can use the following comparison operators see order of operations to learn about precedence of these.
 * < less than
 * > greater than
 * <= less than or equal to
 * >= greater than or equal to
 * == equal to
 * != not equal to
-
-### low priority
 * || logical or
 * && logical and
 
-The reason comparisons have higher priority is so that you can write x==y||y==z as an example.
 
 ## While loops
 While loops work similar to if statements except the loop will continue until the expression evaluates false.
@@ -253,7 +246,7 @@ There are multiple ways to access the same variable instead of just typing the v
 * s size of variable/element
 * e (arrays only) number of elements
 
-## Unarys
+## Operators
 * + add
 * - subtract
 * * multiply
@@ -267,9 +260,10 @@ There are multiple ways to access the same variable instead of just typing the v
 * ^ power follow syntax of n^m in other words you must have a number before and after this.
 * ` bitwise not
 * ! logical not
+* ? tenary
 
 ## Compound assignments
-You can use an unary before the equals sign to do a compound assignment. Here is an example
+You can use an arithmetic operator before the equals sign to do a compound assignment. Here is an example
 
     x+=y
 
@@ -277,21 +271,7 @@ You can use an unary before the equals sign to do a compound assignment. Here is
 The Retro Graphics Toolkit scripting language in that newlines do have meaning. Think of it as the semicolon in C is replaced with a newline.
 
 ## Order of operations.
-Order of operations are respected in expressions and follow standard math rules with some additions
-### Highest
-Parenthesis
-Functions
-### Second highest
-Exponents
-### Third highest
-Multiplication
-Division
-Module
-### lowest
-Add
-Subtract
-Bitwise
-Comparisons (which also have priority)
+Order of operations are respected in expressions and follow standard math rules and is based on C order of operations.
 
 ## Comments
 To insert a comment you must begin it with a # and everything until the end of line will be a comment
