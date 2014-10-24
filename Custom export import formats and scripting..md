@@ -1,3 +1,5 @@
+This custom language has been dropped in favor of lua support due to community response. If you think this will be significantly better than lua please do tell. I may get to adding this anyway if lua does not suite my needs.
+
 Retro Graphics Toolkit will soon feature support for loading and saving custom file formats and this can also be used as a simple scripting language.
 To make these custom file formats simple to create and distribute they will be defined in a text file. The goal of the syntax is that it is easy to learn and simple. Everything is case sensitive unless otherwise specified.
 ## Specifying what the format defines
