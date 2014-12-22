@@ -1,4 +1,7 @@
-* Generate optimal palette for selected sprite<br />
+Generate optimal palette for selected sprite  
 Creates a palette for the selected sprite.
-* Dither sprite as image
+
+Dither sprite as image  
 Dithers the sprite to the current palette using the dither algorithm that you selected.
+
+
