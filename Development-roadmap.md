@@ -7,6 +7,5 @@ Here are some plans for future versions of Retro Graphics Toolkit. Don’t ask w
 -   More chunk formats.
 -   More sprite formats.
 -   More game consoles supported.
--   Import sprite sheet.
 -   Undoing (mostly complete).
 
