@@ -14,7 +14,7 @@ Directly loading data and using it
 Save  
 Saving data in ram directly to a file
 
-Due to the fact that there are many file options this menu is divided up into sub menus. Each submenu is given it’s own section
+Due to the fact that there are many file options this menu is divided up into sub menus. Each submenu is given its own section
 
 Tiles
 =====

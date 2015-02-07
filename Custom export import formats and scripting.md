@@ -322,7 +322,7 @@ Operators
 -   | bitwise inclusive or
 -   || logical inclusive or
 -   @ bitwise exclusive or
--   \^ power follow syntax of n\^m in other words you must have a number before and after this.
+-   ^ power follow syntax of n^m in other words you must have a number before and after this.
 -   \` bitwise not
 -   ! logical not
 -   ? tenary
