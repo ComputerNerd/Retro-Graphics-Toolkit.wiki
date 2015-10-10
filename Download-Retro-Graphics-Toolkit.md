@@ -1,3 +1,3 @@
-For non-windows users you should compile Retro Graphics Toolkit yourself. It is very easy to do such just read the directions found in INSTALL. You don’t even need to run as root and in fact there is only compiling to be done, Retro Graphics Toolkit does not depend on any other files besides the executable and it can be ran anywhere on your system.
+For non-windows users you should compile Retro Graphics Toolkit yourself. It is very easy to do such just read the directions found in COMPILE. Retro Graphics Toolkit is designed to be a portable application meaning it requires no installation.
 
-For windows users due to the fact that many windows users are not prepared to compile c++ projects you can download a pre-compiled binary here <https://github.com/ComputerNerd/Retro-Graphics-Toolkit/blob/master/RetroGraphicsToolkit.exe.7z> just click “View Raw” to download.
+For windows users I do provide a binary which is located here: <https://github.com/ComputerNerd/Retro-Graphics-Toolkit/blob/master/RetroGraphicsToolkit.exe.7z> just click “View Raw” to download.

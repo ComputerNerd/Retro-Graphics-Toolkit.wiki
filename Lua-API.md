@@ -1,4 +1,4 @@
-This page is about how to use Lua API functions if you want general information on Lua such as how to run one and use them please read [[Lua scripts|Lua-scripts]]
+This page is about how to use Lua API functions if you want general information on Lua such as how to run one and use them please read \[\[Lua scripts|Lua-scripts\]\]
 
 The goal of the Lua API is to provide extensive support and to provide both low level and high level access to all internal data stored in Retro Graphics Toolkit, and to allow for both platform (the game console you have currently selected) depended and independent functions.
 
