@@ -9,30 +9,33 @@ Export
 Refers to an action in which the data stored in ram is converted to a desired format.
 
 Open  
-Directly loading data and using it
+Directly loading data and using it.
 
 Save  
-Saving data in ram directly to a file
+Saving data in ram directly to a file.
 
-Due to the fact that there are many file options this menu is divided up into sub menus. Each submenu is given its own section
+Due to the fact that there are many file options this menu is divided up into sub menus. Each submenu is given its own section.
 
 Tiles
 =====
 
-Save tiles  
-Loads tiles in the format of the selected system
+Open tiles  
+Loads tiles in the format of the selected system.
+
+Open tiles (append)  
+Loads tiles in the format of the selected system and appends said tiles after all current tiles
+
+Open tiles starting at  
+Loads tiles in the format of the selected system and stores the tiles beginning at a user specified tiles. May overwrite tiles or insert blanks if needed.
 
 Open truecolor tiles  
 Loads tiles that contain rgba data.
-
-Save tiles (append)  
-Same as open tiles but instead of overwriting will append tiles.
 
 Save tiles  
 Like open tiles but saving instead of loading.
 
 Save truecolor tiles  
-Saves tiles are RGBA888 without any header
+Saves tiles as RGBA888 data without any header.
 
 Import image to tiles.  
 Utilizing an image file you can easily load tiles. This function is very similar to import image to tilemap except the tilemap is not affected.
@@ -70,7 +73,7 @@ Reverse of opening tile map and if NES attributes
 Projects
 ========
 
-There is a dedicated article to this topic please read <https://github.com/ComputerNerd/Retro-Graphics-Toolkit/wiki/Project-files-and-project-groups>
+There is a dedicated article to this topic please read [[Project files and project groups|Project-files-and-project-groups]]
 
 Chunks
 ======
@@ -94,7 +97,7 @@ Import sprite from image (append)
 Same as above but does not overwrite a sprite instead one is appended.
 
 Import sprite sheet  
-A sprite sheet is a large image that contains many sprites on this large image. Retro Graphics Toolkit can separate the image by each sprite.
+A sprite sheet is a large image that contains many sprites on this large image. Retro Graphics Toolkit can automatically separate each individual sprite from the sprite sheet.
 
 Import mapping
 --------------
@@ -143,6 +146,14 @@ Reverse of import DPLC for Sonic 2
 
 Sonic 3  
 Reverse of import DPLC for Sonic 3
+
+Levels
+======
+
+Import Sonic one level chunk layout  
+Imports Sonic One level chunk data Export Sonic one level chunk layout
+
+Exports Sonic One level chunk data
 
 Scripts
 =======

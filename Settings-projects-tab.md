@@ -1,6 +1,6 @@
 This section covers the tab called “Settings/projects” if you want information on projects in general please read
 
-<https://github.com/ComputerNerd/Retro-Graphics-Toolkit/wiki/Project-files-and-project-groups>
+[[Project files and project groups|Project-files-and-project-groups]]
 
 for a better understanding of projects and project groups.
 

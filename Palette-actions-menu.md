@@ -15,4 +15,7 @@ When in the tile editor you can use the RGB sliders to select a color and using 
 Entry to RGB color  
 Opposite of above. Will get the RGB values for the current palette entry and set that value to the RGB sliders.
 
+Sort each row by  
+Sorts each palette row based on a certain criteria. For example when one selects lightness the darkest color will be the first color in the row and brightest color will be the last in the row.
+
 
