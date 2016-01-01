@@ -15,7 +15,7 @@ Vertical dithering
 Kind of like ordered dithering but only with vertical lines.
 
 Yliluoma 1  
-Part of the Yliluoma series of algorithms which are described here <http://bisqwit.iki.fi/story/howto/dither/jy/>. Old versions of Retro Graphics Toolkit had in implementation bug that had nothing to do with Yliluoma’s code. If you are experiencing terrible quality upgrade to the latest version of Retro Graphics Toolkit.
+Part of the Yliluoma series of algorithms which are described here <http://bisqwit.iki.fi/story/howto/dither/jy/>. Old versions of Retro Graphics Toolkit had an implementation bug that had nothing to do with Yliluoma’s code. If you are experiencing terrible quality upgrade to the latest version of Retro Graphics Toolkit.
 
 Yliluoma 2  
 Another ordered dither algorithm. Note that which ordered dithering algorithm looks best will depend on the image and palette. Try them all and see what looks best, for best results.
