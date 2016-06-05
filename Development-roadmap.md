@@ -17,12 +17,20 @@ Short term goals
 Long term goals
 ===============
 
+-   Sprite code refactor: First of all loading and saving should be handled by readers and writers written in Lua.
+
+    First filereader.lua will handle parsing C headers, ASM and BEX and will return a string of bytes such that it is as if a binary file were loaded.
+
+    Then another function will be called based on what format the sprite is in and convert it to the Retro Graphics Toolkit common format. Format refers to how the sprite data is stored. Sonic 1 and Sonic 2 do in a slightly different way as an example.
+
+    Then for saving a writer will be called. This writer will again be written in Lua and convert the common format back to a specific format. This function simply returns a string of bytes. Then a common writter will be called allowing for binary, C header, ASM, Bex output without duplicate code. The writter should also comment the code and use good label names if text output.
 -   Animations.
 -   More dithering algorithms
 -   More color quantization algorithms.
 -   More chunk formats.
 -   More sprite formats.
--   More game consoles supported.
--   Adding a new game console via Lua scripting.
+-   More game consoles supported. Should be acomplished via Lua scripting.
+-   Adding a new game console via Lua scripting. A callback mechanism will be used. For example when Retro Graphics Toolkit needs to approximate an RGB value a callback will be called. Said callback function is expected to return bytes that are the systems close approximation. Another callback would exist to convert a palette entry to RGB.
 -   More example code for all game consoles.
+
 
