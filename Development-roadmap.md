@@ -13,6 +13,8 @@ Short term goals
 -   Finish TMS9918 support.
 -   Add more functions to the Lua bindings.
 -   Make sure everything can be undone.
+-   Fix the undo code. Instead of what we do right now just store a list of modifications and have an index of where we are in the undo list.
+-   Make a Lua binding for undoing.
 
 Long term goals
 ===============
