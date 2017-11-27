@@ -16,8 +16,8 @@ Retro graphics toolkit has a rich feature set some of which are listed here and 
 -   Open source (GPLv3 licensed)
 -   Can easily make changes to tiles just by selecting a color and clicking on it.
 -   Two easy ways to place and modify tile placement. Either left click and the tile will placed on the current location using attributes that you selected or right click on the tile and then when you use the buttons it will affect tile with blue rectangle around it.
--   Supports common compression featured in many sega genesis games.
+-   Supports common compression featured in many Sega Genesis games.
 -   Good handling of alpha transparency. When you import an image with alpha transparency this is preserved and dithered.
--   Tilemap blocks,chunks and advanced sprite editor
+-   Tilemap blocks, chunks and advanced sprite editor
 
-If that sounds like something you are interested in either compile the source code or if you are a windows user I supply up to date windows binaries here: <https://github.com/ComputerNerd/Retro-Graphics-Toolkit/blob/master/RetroGraphicsToolkit.exe.7z>
+If that is something you are interested in either compile the source code or if you are a windows user download the Windows binaries here: <https://github.com/ComputerNerd/Retro-Graphics-Toolkit/blob/master/RetroGraphicsToolkit.exe.7z>
